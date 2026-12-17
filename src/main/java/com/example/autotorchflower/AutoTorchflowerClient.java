@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -120,8 +121,13 @@ public class AutoTorchflowerClient implements ClientModInitializer {
 
         InteractionHand seedHand = findAndSelectSeedHand(client);
         if (seedHand == null) {
+            // Pull seeds from main inventory (slots 9-35) into the hotbar, then wait one cooldown cycle to sync
+            if (pullSeedsFromInventory(client)) {
+                return true;
+            }
+
             if (noSeedsNoticeCooldown == 0) {
-                sendStatus(client, "§eWaiting for Torchflower Seeds (hotbar/offhand)");
+                sendStatus(client, "§eWaiting for Torchflower Seeds (inventory/hotbar/offhand)");
                 noSeedsNoticeCooldown = NO_SEEDS_NOTICE_TICKS;
             }
             return false;
@@ -175,6 +181,44 @@ public class AutoTorchflowerClient implements ClientModInitializer {
         }
 
         return null;
+    }
+
+    private boolean pullSeedsFromInventory(Minecraft client) {
+        // Avoid clicking slots if another container (chest, crafting table, etc.) is active
+        if (client.player.containerMenu != client.player.inventoryMenu) {
+            return false;
+        }
+
+        // Main inventory indices 9-35 match InventoryMenu slot indices 9-35
+        for (int invSlot = 9; invSlot < 36; invSlot++) {
+            ItemStack stack = client.player.getInventory().getItem(invSlot);
+            if (!stack.is(Items.TORCHFLOWER_SEEDS)) {
+                continue;
+            }
+
+            int targetHotbarSlot = findTargetHotbarSlot(client);
+            client.gameMode.handleInventoryMouseClick(
+                    client.player.inventoryMenu.containerId,
+                    invSlot,
+                    targetHotbarSlot,
+                    ClickType.SWAP,
+                    client.player
+            );
+            client.player.getInventory().setSelectedSlot(targetHotbarSlot);
+            return true;
+        }
+
+        return false;
+    }
+
+    private int findTargetHotbarSlot(Minecraft client) {
+        for (int slot = 0; slot < 9; slot++) {
+            if (client.player.getInventory().getItem(slot).isEmpty()) {
+                return slot;
+            }
+        }
+        // If all 9 hotbar slots are occupied, swap with the currently selected slot
+        return client.player.getInventory().getSelectedSlot();
     }
 
     private void sendStatus(Minecraft client, String message) {
