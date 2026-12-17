@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="src/main/resources/assets/autotorchflower/icon.png" width="128" alt="Auto Torchflower Farm Logo">
-</p>
-
 <h1 align="center">Auto Torchflower Farm</h1>
 
 <p align="center">
