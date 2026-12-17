@@ -197,7 +197,7 @@ public class AutoTorchflowerClient implements ClientModInitializer {
             }
 
             int targetHotbarSlot = findTargetHotbarSlot(client);
-            client.gameMode.handleInventoryMouseClick(
+            client.gameMode.handleContainerInput(
                     client.player.inventoryMenu.containerId,
                     invSlot,
                     targetHotbarSlot,
