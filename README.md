@@ -39,3 +39,7 @@
 - You can rebind the toggle key in **Options → Controls → Key Binds** under **Auto Torchflower**.
 
 *(Check multiplayer server rules before using automation mods online.)*
+
+## License
+
+MIT
