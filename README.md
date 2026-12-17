@@ -39,17 +39,3 @@
 - You can rebind the toggle key in **Options → Controls → Key Binds** under **Auto Torchflower**.
 
 *(Check multiplayer server rules before using automation mods online.)*
-
-## Building from Source
-
-Requires **JDK 25** and **Gradle 9.8.0+**:
-
-```bash
-gradle build
-```
-
-The compiled mod JAR is generated at `build/libs/autotorchflower-1.0.0.jar`.
-
-## License
-
-MIT
