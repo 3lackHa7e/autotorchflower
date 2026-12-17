@@ -38,4 +38,8 @@
 
 ## License
 
-MIT
+This project is open source and available under the [MIT License](https://www.google.com/search?q=LICENSE).
+
+---
+
+**Made with ❤️ by [3lackHa7e](https://www.google.com/search?q=https://github.com/3lackHa7e)**
