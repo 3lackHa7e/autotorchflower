@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "autotorchflower",
+  "version": "${version}",
+  "name": "Auto Torchflower Farm",
+  "description": "Breaks fully grown Torchflowers on farmland and replants Torchflower Seeds in a loop.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.autotorchflower.AutoTorchflowerClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
