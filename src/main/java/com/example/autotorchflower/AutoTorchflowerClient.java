@@ -11,7 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -201,7 +201,7 @@ public class AutoTorchflowerClient implements ClientModInitializer {
                     client.player.inventoryMenu.containerId,
                     invSlot,
                     targetHotbarSlot,
-                    ClickType.SWAP,
+                    ContainerInput.SWAP,
                     client.player
             );
             client.player.getInventory().setSelectedSlot(targetHotbarSlot);
