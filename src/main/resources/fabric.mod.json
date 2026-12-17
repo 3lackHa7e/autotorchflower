@@ -7,6 +7,7 @@
   "authors": ["3lackHa7e"],
   "license": "MIT",
   "environment": "client",
+  "icon": "assets/autotorchflower/icon.png",
   "entrypoints": {
     "client": [
       "com.example.autotorchflower.AutoTorchflowerClient"
