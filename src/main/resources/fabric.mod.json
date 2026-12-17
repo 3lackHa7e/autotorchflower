@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "Auto Torchflower Farm",
   "description": "Breaks fully grown Torchflowers on farmland and replants Torchflower Seeds in a loop.",
-  "authors": ["You"],
+  "authors": ["3lackHa7e"],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
